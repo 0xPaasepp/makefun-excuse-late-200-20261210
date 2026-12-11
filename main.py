@@ -15,13 +15,17 @@ EXCUSE = (
 )
 
 
-def main():
-    text = EXCUSE.strip()
+def validate(text):
     # Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
     # not only white space, a single line.
     assert 1 <= len(text) <= 200, f"excuse is {len(text)} chars, must be 1-200"
     assert "\n" not in text, "excuse must be a single line"
     assert text.strip(), "excuse must not be only white space"
+
+
+def main():
+    text = EXCUSE.strip()
+    validate(text)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
